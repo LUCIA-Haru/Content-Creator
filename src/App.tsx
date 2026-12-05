@@ -13,11 +13,14 @@ const EMPTY: ProductInput = {
   item: "",
   audience: "",
   detail: "",
+  productPoints: "",
+  brandPoints: "",
   saleLabel: "",
   priceLow: "",
   priceHigh: "",
   endDate: "",
   sizesLeft: "",
+  part: "",
   source: "bangkok",
   drop: "restock",
 };
@@ -54,12 +57,18 @@ export default function App() {
 
   return (
     <div className="page">
-      <header className="mast">
-        <p className="eyebrow">Fortella Luxe</p>
-        <h1>Caption studio</h1>
+      <header className="banner">
+        <div className="identity">
+          <Mark />
+          <div>
+            <h1>Fortella Luxe</h1>
+            <p className="tagline">Luxury Personal Shopper</p>
+            <p className="places">Bangkok · Japan</p>
+          </div>
+        </div>
         <p className="lede">
-          Price, the end date, and one question sit in the first lines. Copy a
-          caption onto the Page. Nothing here is posted for you.
+          Write the post the way the Page already speaks. Add why the piece and
+          why the brand are worth it, then copy it over.
         </p>
       </header>
 
@@ -94,16 +103,36 @@ export default function App() {
             onChange={(value) => update("audience", value)}
           />
           <Field
+            label="Product points"
+            value={form.productPoints}
+            onChange={(value) => update("productPoints", value)}
+            hint="Why this piece: design, fabric, length, who it flatters."
+          />
+          <Field
+            label="Brand points"
+            value={form.brandPoints}
+            onChange={(value) => update("brandPoints", value)}
+            hint="Why this brand is worth it at today’s rate."
+          />
+          <Field
             label="One detail"
             value={form.detail}
             onChange={(value) => update("detail", value)}
-            hint="Length, fabric, or elegant vs cute. One thing."
+            hint="Used when the product point is empty."
           />
-          <Field
-            label="Sale"
-            value={form.saleLabel}
-            onChange={(value) => update("saleLabel", value)}
-          />
+          <div className="pair">
+            <Field
+              label="Sale"
+              value={form.saleLabel}
+              onChange={(value) => update("saleLabel", value)}
+            />
+            <Field
+              label="Part"
+              value={form.part}
+              onChange={(value) => update("part", value)}
+              hint="Optional, like Part 2."
+            />
+          </div>
           <div className="pair">
             <Field
               label="MMK low"
@@ -230,6 +259,16 @@ function Field({
   );
 }
 
+function Mark() {
+  return (
+    <svg className="mark" viewBox="0 0 88 88" role="img" aria-label="Fortella Luxe">
+      <circle cx="44" cy="44" r="41.5" fill="#f7f4ec" stroke="#7c8a62" strokeWidth="1.25" />
+      <path d="M32 22h2.8v14H52v2.6H32V22z" fill="#6d7b54" />
+      <path d="M32 48h18v2.4H34.8v5.4H48v2.3H34.8V66H32V48z" fill="#6d7b54" />
+    </svg>
+  );
+}
+
 function CaptionCard({
   id,
   title,
@@ -246,12 +285,18 @@ function CaptionCard({
   return (
     <article className="card caption">
       <div className="caption-head">
-        <h2>{title}</h2>
+        <span className="mini-mark" aria-hidden="true">
+          LF
+        </span>
+        <div>
+          <h2>Fortella Luxe</h2>
+          <p>{title}</p>
+        </div>
         <button type="button" onClick={() => onCopy(id, text)}>
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <textarea readOnly value={text} data-caption={id} rows={Math.min(16, text.split("\n").length + 1)} />
+      <textarea readOnly value={text} data-caption={id} rows={Math.min(22, text.split("\n").length + 1)} />
     </article>
   );
 }
