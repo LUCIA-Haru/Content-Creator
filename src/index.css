@@ -1,0 +1,217 @@
+:root {
+  color: #241c16;
+  background: #f3ecdf;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.mast h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #1e4a38;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 10px 0 0;
+  font-size: 1.05rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 20px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.card {
+  background: #fffaf3;
+  border: 1px solid #e2d5c3;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  position: sticky;
+  top: 16px;
+}
+
+.form-actions,
+.pair,
+.caption-head,
+.choice {
+  display: flex;
+  gap: 8px;
+}
+
+.pair > * {
+  flex: 1;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+}
+
+.field span,
+.field legend {
+  font-weight: 600;
+}
+
+.field small {
+  color: #6d5c4d;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #d9cbb8;
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px 10px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 8rem;
+  line-height: 1.55;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+}
+
+fieldset.field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.choice {
+  align-items: center;
+  font-weight: 500;
+}
+
+.choice input {
+  width: auto;
+}
+
+button {
+  border: 1px solid #1e4a38;
+  background: #fffaf3;
+  color: #1e4a38;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button.primary,
+.form-actions button:first-child {
+  background: #1e4a38;
+  color: #f7f1e6;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1e4a38;
+  outline-offset: 2px;
+}
+
+.results {
+  display: grid;
+  gap: 14px;
+}
+
+.photo-hint {
+  margin: 0;
+  padding: 12px 14px;
+  background: #efe4cf;
+  border-radius: 12px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.caption h2,
+.week h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.caption-head {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.week-intro {
+  margin: 6px 0 12px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.week ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 10px;
+}
+
+.week li {
+  display: grid;
+  gap: 2px;
+}
+
+.week span {
+  color: #4e4036;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form {
+    position: static;
+  }
+
+  .mast h1 {
+    font-size: 2rem;
+  }
+}
