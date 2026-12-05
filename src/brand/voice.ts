@@ -1,26 +1,27 @@
-/** Phrases taken from Fortella Luxe posts. Captions keep these facts. */
+/** Phrases taken from Fortella Luxe posts. Captions keep this warm shop voice. */
 export const KEEP = {
   honorific: "ရှင့်",
   authenticity: "I gave you my word for Authenticity and Trust",
-  prepaid: "50% prepaid",
-  cargo: "Air cargo 3 to 4 weeks",
-  receipt: "Receipt ပြပေးပါတယ်",
+  orderNow: "U Can Order Now",
+  checkWall: "ဆက်တင်ပေးအုံးမှာမို့ Don’t Forget to Check My Wall",
+  prepaid: "half Prepaid (50%)",
+  cargo: "Air Cargo - 3 to 4 weeks",
+  receipt: "Trust: Receipt 🧾 ပြသပေးပါတယ်။",
   currencyNote:
-    "Baht နဲ့ Yen စျေးမငြိမ်လို့ စျေးက အချိန်နဲ့အမျှ ပြောင်းနိုင်ပါတယ်ရှင့်",
-  paymentConfirm: "Payment ဝင်မှ order confirm တင်ပေးမယ်ရှင့်",
+    "Baht & Yen စျေးတွေ မငြိမ်တာကြောင့် စျေး အချိန်နဲ့ အမျှ ပြောင်းလဲ နိုင်ပါတယ်ရှင့်",
+  confirmPrice: "Confirm ပြီးရင် တော့ အဲ့ စျေးတိုင်းလေးဘဲ ယူပါတယ်",
+  paymentConfirm: "Paymentဝင်မှာသာ Order Confirm တင်ပေးပါမယ်ရှင်။",
 } as const;
 
-/**
- * Lines that read like a generated ad, or like the old catalog template
- * that hid the price behind "CB".
- */
+/** Blunt or generated lines. The Page voice stays soft: လေး, နော်, ခ, ရှင့်. */
 export const BANNED_PHRASES = [
   "elevate your wardrobe",
   "here's the thing",
   "here’s the thing",
   "Price — CB",
   "Price - CB",
-  "—",
+  "မင်း",
+  "လာခဲ့ပါ",
 ] as const;
 
 export function findBanned(text: string): string[] {

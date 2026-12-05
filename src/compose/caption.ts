@@ -8,11 +8,14 @@ export type ProductInput = {
   item: string;
   audience: string;
   detail: string;
+  productPoints: string;
+  brandPoints: string;
   saleLabel: string;
   priceLow: string;
   priceHigh: string;
   endDate: string;
   sizesLeft: string;
+  part: string;
   source: Source;
   drop: DropKind;
 };
@@ -38,12 +41,15 @@ export const sampleMangoSkirt: ProductInput = {
   brand: "Mango",
   item: "skirt",
   audience: "skirt ရှည်ချင်သူ",
-  detail: "elegant ရော cute ရော ပါတာ",
-  saleLabel: "up to 95% off",
+  detail: "elegant ရော cute ရော",
+  productPoints: "Skirt design လေးတွေက elegant ရော cute ရော ပါတာ",
+  brandPoints: "Mango ရဲ့ Sale ကတော့ အတန်ဆုံးဘဲနော်",
+  saleLabel: "Up to 95% OFF",
   priceLow: "၂ သိန်းဝန်းကျင်",
   priceHigh: "၁ သိန်းကျော်",
   endDate: "7 ရက်နေ့",
   sizesLeft: "S နဲ့ M",
+  part: "Part 2",
   source: "bangkok",
   drop: "restock",
 };
@@ -61,11 +67,11 @@ export function compose(input: ProductInput, variant = 0): CaptionSet {
 }
 
 export function weekBoard(input: ProductInput): WeekSlot[] {
-  const name = productName(input);
+  const name = plainName(input);
   return [
     {
       title: "Product post",
-      note: `Shelf talk for ${name}. Price and end date in the first lines.`,
+      note: `Shelf talk for ${name}. Sale first, then the product point and the brand point.`,
     },
     {
       title: "Product post",
@@ -73,11 +79,11 @@ export function weekBoard(input: ProductInput): WeekSlot[] {
     },
     {
       title: "Product post",
-      note: `One more piece from this sale, not another long album of ${name}.`,
+      note: `One more piece from this sale, with its own product point.`,
     },
     {
       title: "Sizing or which color",
-      note: `Ask them caption. One question about size or color for ${name}.`,
+      note: `Ask them caption. One soft question about size or color for ${name}.`,
     },
     {
       title: "Receipt or customer wear",
@@ -95,15 +101,18 @@ export function weekBoard(input: ProductInput): WeekSlot[] {
 
 export function pinnedHowToOrder(): string {
   return [
-    "Fortella Luxe မှာ မှာယူပုံလေး ပြောပြမယ်ရှင့်။",
+    "Fortella Luxe မှာ မှာယူပုံလေး ပြောပြပေးမယ်နော် 😚",
     "",
-    "ကြိုက်တဲ့ပုံကို inbox လာခဲ့ပါ။ Baht နဲ့ Yen စျေးမငြိမ်လို့ ခုပေါက်စျေးကို အဲ့အချိန် ပြန်ပြောပေးမယ်။ Confirm ပြီးရင် အဲ့စျေးအတိုင်းပဲ ယူပါတယ်ရှင့်။",
+    "ကြိုက်တဲ့ပုံလေးကို inbox မှာ လာမေးလို့ရပါတယ်ရှင့်။",
+    `${KEEP.currencyNote} 🤧 ${KEEP.confirmPrice} ခ🫶🏻`,
     "",
-    "Preorder က half prepaid (50%) ပါ။ Payment ဝင်မှ order confirm တင်ပေးမယ်ရှင့်။",
+    `Preorder Process: ${KEEP.prepaid}`,
+    "💯 Sourced from Official Brands 🇹🇭🇯🇵",
+    `${KEEP.cargo} ✈️`,
+    `📌 ${KEEP.receipt}`,
+    `⚠️ Note: ${KEEP.paymentConfirm}`,
     "",
-    `Official brand ကနေ ယူပါတယ်။ ${KEEP.authenticity}. ${KEEP.receipt}။`,
-    "",
-    "Air cargo 3 to 4 weeks ကြာပါတယ်။",
+    `${KEEP.authenticity} ✨`,
     "",
     "#fortellaluxe #preorder #authentic",
   ].join("\n");
@@ -111,33 +120,35 @@ export function pinnedHowToOrder(): string {
 
 function shelfTalk(input: ProductInput, variant: number): string {
   return joinCaption([
-    shelfOpener(input, variant),
-    priceLine(input),
-    sentence(input.detail),
-    limitLine(input),
-    questionLine(input, variant),
-    inboxLine(),
+    headline(input),
     "",
-    preorderShort(input),
+    opening(input, variant),
+    audienceLine(input),
+    productSell(input),
+    brandSell(input),
+    priceCheer(input),
+    sourceLine(input.source),
+    endLine(input),
+    sizeInvite(input, variant),
+    "",
+    orderClose(),
     "",
     hashtagLine(input),
   ]);
 }
 
 function askThem(input: ProductInput, variant: number): string {
-  const name = productName(input);
-  const who = input.audience.trim();
-  const sale = input.saleLabel.trim();
-  const middle = [name, who && `${who} အတွက်`, sale].filter(Boolean).join("၊ ");
   return joinCaption([
-    questionLine(input, variant + 1),
-    sentence(middle),
-    priceLine(input),
-    sentence(input.detail),
-    limitLine(input),
-    inboxLine(),
+    askQuestion(input, variant),
+    headline(input),
+    audienceLine(input),
+    productSell(input),
+    brandSell(input),
+    priceCheer(input),
+    endLine(input),
+    "ကြိုက်တဲ့အရောင်လေးကို comment ပေးခဲ့ပါနော် ♥️",
     "",
-    preorderShort(input),
+    orderClose(),
     "",
     hashtagLine(input),
   ]);
@@ -145,107 +156,153 @@ function askThem(input: ProductInput, variant: number): string {
 
 function restockProof(input: ProductInput, variant: number): string {
   return joinCaption([
-    proofOpener(input, variant),
-    sentence(
-      [input.audience.trim() && `${input.audience.trim()} အတွက်`, input.detail.trim()]
-        .filter(Boolean)
-        .join(" "),
-    ),
-    priceLine(input),
-    limitLine(input),
-    questionLine(input, variant + 2),
-    inboxLine(),
+    headline(input),
     "",
-    preorderShort(input),
+    proofOpener(input, variant),
+    productSell(input),
+    brandSell(input),
+    priceCheer(input),
+    sourceLine(input.source),
+    endLine(input),
+    sizeInvite(input, variant + 1),
+    "",
+    orderClose(),
     "",
     hashtagLine(input),
   ]);
 }
 
-function shelfOpener(input: ProductInput, variant: number): string {
-  const name = productName(input);
-  const who = input.audience.trim() || "ဝတ်ချင်သူ";
-  const sale = input.saleLabel.trim() || "sale";
-  const options = [
-    `${name} လေး တင်ပေးလိုက်တယ်။ ${who} အတွက် ${sale} လုပ်ထားတာပါ။`,
-    `${who} ဆို ဒီ ${name} ကို ကြည့်စမ်းပါ။ ${sale} ချထားတယ်ရှင့်။`,
-    `ဒီနေ့တော့ ${name} အကြောင်းပဲ ပြောမယ်။ ${who} နဲ့ တော်တဲ့ ပုံတွေပါ။ ${sale} ပါရှင့်။`,
-  ];
-  return pick(options, variant);
+function headline(input: ProductInput): string {
+  const sale = input.saleLabel.trim();
+  const part = input.part.trim();
+  return [pageBrand(input.brand), titleItem(input.item), sale && `Sale ${sale}`, sourceFlag(input.source), part]
+    .filter(Boolean)
+    .join(" ");
 }
 
-function proofOpener(input: ProductInput, variant: number): string {
-  const name = productName(input);
+function opening(input: ProductInput, variant: number): string {
+  const brand = input.brand.trim() || "ဒီ brand";
   if (input.drop === "restock") {
     return pick(
       [
-        `အရင်အသုတ် ${name} ကုန်တာ မြန်သွားလို့ ခု ပြန်ရောက်ပြီရှင့်။`,
-        `Last round က ${name} မမှီလိုက်ရင် စိတ်မပူပါနဲ့။ ခု ပြန်ရှိပြီရှင့်။`,
+        `Last ${brand} Sale လေးပြီးတာမြန်သွားလို့ မမှီလိုက်ရင် ခုပြန်ရှိပြီနော် 😚`,
+        `အရင် Sale လေးပြီးတာမြန်သွားလို့ ခုပြန်တင်ပေးလိုက်ပြီနော် 😚`,
       ],
       variant,
     );
   }
   return pick(
     [
-      `${name} အသစ်ရောက်လာပြီ။ ဝယ်တဲ့ receipt ကို ပြပေးမယ်ရှင့်။`,
-      `${name} ကို ဒီနေ့စတင်တင်တယ်။ Tag နဲ့ receipt ကို တွဲပြပေးမယ်ရှင့်။`,
+      `${brand} ${titleItem(input.item)} အသစ်လေး ရောက်လာပါပြီနော် 😚`,
+      `ဒီနေ့ အသစ်တင်တာလေးပါနော်။ Tag လေးပါ တွဲပြပေးမယ် ✨`,
     ],
     variant,
   );
 }
 
-function priceLine(input: ProductInput): string {
+function proofOpener(input: ProductInput, variant: number): string {
+  const brand = input.brand.trim() || "ဒီ brand";
+  if (input.drop === "restock") {
+    return pick(
+      [
+        `အရင်အသုတ် ${brand} လေး ကုန်တာမြန်သွားလို့ ခုပြန်ရှိပြီနော် 😚`,
+        `Last round လေး မမှီလိုက်ရင် စိတ်မပူပါနဲ့နော်။ ခုပြန်ရှိပြီ 😚`,
+      ],
+      variant,
+    );
+  }
+  return pick(
+    [
+      `${brand} ${titleItem(input.item)} အသစ်လေး ရောက်လာပါပြီနော်။ Receipt လေး ပြပေးမှာပါ ✨`,
+      `ဒီနေ့စတင်တင်တာလေးပါနော်။ Tag နဲ့ Receipt ကို တွဲပြပေးမယ် 😚`,
+    ],
+    variant,
+  );
+}
+
+function audienceLine(input: ProductInput): string {
+  const who = input.audience.trim();
+  if (!who) return "";
+  return `${who} အတွက်လေးပါနော်`;
+}
+
+function productSell(input: ProductInput): string {
+  const point = input.productPoints.trim() || input.detail.trim();
+  if (!point) return "";
+  if (/Sale ချထား/.test(point)) return withHeart(point);
+  if (/ပါတာ|ပါတယ်/.test(point)) return withHeart(`${point}လေးတွေကို Sale ချထားတာပါတယ်`);
+  return withHeart(`${point} လေးတွေကို Sale ချထားတာပါတယ်`);
+}
+
+function brandSell(input: ProductInput): string {
+  const point = input.brandPoints.trim();
+  if (!point) return "";
+  if (/[🤭♥️✨🥳😊]$/u.test(point)) return point;
+  return `${point} 🤭`;
+}
+
+function priceCheer(input: ProductInput): string {
   const low = input.priceLow.trim();
   const high = input.priceHigh.trim();
-  if (low && high) return `စျေးက ${low} ကနေ ${high} ကြားပါ။`;
-  if (low || high) return `စျေးက ${low || high} ဝန်းကျင်ပါ။`;
-  return "စျေးကို inbox မှာ ခုပေါက်နှုန်းအတိုင်း ပြောပေးမယ်ရှင့်။";
+  const sale = input.saleLabel.trim();
+  const band = low && high ? `${low} ကနေ ${high}` : low || high;
+  if (!band) return "စျေးလေးကို inbox မှာ ခုပေါက်နှုန်းအတိုင်း ပြောပြပေးမယ်နော် 🤭";
+  const because = sale ? `${sale} ဆိုတော့ ` : "";
+  return `${because}ခုငွေစျေးနဲ့ကို မှ ${band} က စရမှာမို့ 🥳🥳🥳`;
 }
 
-function limitLine(input: ProductInput): string {
+function endLine(input: ProductInput): string {
   const end = input.endDate.trim();
-  const sizes = input.sizesLeft.trim();
-  if (end && sizes) {
-    return `End date က ${end} မို့ နီးနေပြီ။ ${sizes} ပဲ ကျန်သေးတယ်ရှင့်။`;
-  }
-  if (end) return `End date က ${end} မို့ နီးနေပြီရှင့်။`;
-  if (sizes) return `${sizes} ပဲ ကျန်သေးတယ်ရှင့်။`;
-  return "Sale က မကြာခင် ပိတ်မယ်ရှင့်။";
+  if (!end) return "";
+  return `End Date လေးကတော့ ${end} မို့ နီးနေပြန်ပြီ 😭`;
 }
 
-function questionLine(input: ProductInput, variant: number): string {
+function sizeInvite(input: ProductInput, variant: number): string {
   const sizes = input.sizesLeft.trim();
   const options = [
     sizes
-      ? `မင်း size ဘယ်လောက်လဲ? ${sizes} ရှိသေးလား inbox မှာ မေးလို့ရတယ်။`
-      : "မင်း size ဘယ်လောက်လဲ?",
-    "ဒီထဲက ဘယ်ဟာကို အရင်ဝတ်ချင်လဲ?",
-    "ယူမလား? ကြိုက်တဲ့အရောင်ကို comment လေးထားပေးပါ။",
+      ? `${sizes} ပဲ ကျန်သေးလားနော်? size လေး inbox မှာ လာမေးလို့ရပါတယ် 😚`
+      : "size လေး ဘယ်လောက်လဲနော်? inbox မှာ လာမေးလို့ရပါတယ် 😚",
+    "ဒီထဲက ဘယ်ဟာ ပိုကြိုက်လဲနော်? comment လေး ပေးခဲ့ပါ ♥️",
+    "ယူမယ်ဆိုရင် ပြောပေးပါနော်? inbox မှာ စျေးလေး ပြန်ပြောပေးမယ် 💌",
   ];
   return pick(options, variant);
 }
 
-function inboxLine(): string {
-  return "Inbox လာခဲ့ပါ။ Baht နဲ့ Yen အတိုင်း ခုပေါက်စျေးကို ပြန်ပြောပေးမယ်ရှင့်။";
+function askQuestion(input: ProductInput, variant: number): string {
+  return sizeInvite(input, variant + 1);
 }
 
-function preorderShort(input: ProductInput): string {
+function orderClose(): string {
   return [
-    `Preorder က 50% prepaid ပါ။ ${sourceSentence(input.source)}`,
-    "Air cargo 3 to 4 weeks။ Receipt ပြပေးပါတယ်။",
-    "Payment ဝင်မှ order confirm တင်ပေးမယ်ရှင့်။",
+    `╰┈➤ 💌 ${KEEP.orderNow} ♥️`,
+    "ကြိုက်တဲ့ပုံလေးကို inbox မှာ လာမေးလို့ရပါတယ်နော်",
+    `${KEEP.authenticity} ✨`,
+    `${KEEP.checkWall} 😉`,
+    "",
+    `${KEEP.currencyNote} 🤧 ${KEEP.confirmPrice} ခ🫶🏻`,
+    "",
+    `Preorder Process: ${KEEP.prepaid}`,
+    "💯 Sourced from Official Brands 🇹🇭🇯🇵",
+    `${KEEP.cargo} ✈️`,
+    `📌 ${KEEP.receipt}`,
+    `⚠️ Note: ${KEEP.paymentConfirm}`,
   ].join("\n");
 }
 
-function sourceSentence(source: Source): string {
+function sourceLine(source: Source): string {
   switch (source) {
     case "japan":
-      return "Japan official brand ကနေ တိုက်ရိုက်ယူတာပါ။";
+      return "Japan official brand ကနေ တိုက်ရိုက်ယူထားတာလေးပါ 🇯🇵";
     case "thai_warehouse":
-      return "Thai warehouse က official brand ပစ္စည်းပါ။";
+      return "Thai warehouse က official brand လေးပါ 🇹🇭";
     case "bangkok":
-      return "Bangkok က official brand ဆီကနေ တိုက်ရိုက်ယူတာပါ။";
+      return "Bangkok ကနေ တိုက်ရိုက်ယူထားတာလေးပါ 🇹🇭";
   }
+}
+
+function sourceFlag(source: Source): string {
+  return source === "japan" ? "🇯🇵" : "🇹🇭";
 }
 
 function sourcingNote(source: Source): string {
@@ -260,11 +317,10 @@ function sourcingNote(source: Source): string {
 }
 
 function hashtagLine(input: ProductInput): string {
-  const tags = ["#fortellaluxe", "#preorder", "#authentic"];
-  tags.push(input.source === "japan" ? "#japandirect" : "#BkkDirect");
+  const tags = ["#fortellaluxe", "#preorder", "#authentic", "#BkkDirect", "#japandirect"];
   const brandTag = brandHashtag(input.brand);
   if (brandTag && !tags.includes(brandTag)) tags.push(brandTag);
-  return tags.slice(0, 5).join(" ");
+  return tags.slice(0, 6).join(" ");
 }
 
 function brandHashtag(brand: string): string {
@@ -273,16 +329,27 @@ function brandHashtag(brand: string): string {
   return `#${slug}`;
 }
 
-function productName(input: ProductInput): string {
-  const name = `${input.brand.trim()} ${input.item.trim()}`.trim();
-  return name || "ဒီပစ္စည်း";
+function pageBrand(brand: string): string {
+  const raw = brand.trim();
+  if (!raw) return "ဒီပစ္စည်းလေး";
+  if (raw.toLowerCase() === "mango") return "M a N G o 🥭";
+  if (/^[A-Za-z]{2,12}$/.test(raw)) return `${raw.split("").join(" ")}`;
+  return raw;
 }
 
-function sentence(text: string): string {
-  const trimmed = text.trim();
+function titleItem(item: string): string {
+  const trimmed = item.trim();
   if (!trimmed) return "";
-  if (/[။.!?]$/.test(trimmed)) return trimmed;
-  return `${trimmed}။`;
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
+
+function plainName(input: ProductInput): string {
+  const name = `${input.brand.trim()} ${input.item.trim()}`.trim();
+  return name || "this piece";
+}
+
+function withHeart(text: string): string {
+  return text.includes("♥️") ? text : `${text} ခ♥️`;
 }
 
 function pick<T>(options: readonly T[], variant: number): T {
@@ -293,10 +360,6 @@ function joinCaption(lines: string[]): string {
   const kept: string[] = [];
   for (const line of lines) {
     if (line === "" && (kept.length === 0 || kept[kept.length - 1] === "")) continue;
-    if (line === "") {
-      kept.push("");
-      continue;
-    }
     kept.push(line);
   }
   return kept.join("\n").trim();

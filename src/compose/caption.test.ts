@@ -18,27 +18,37 @@ describe("Fortella captions", () => {
     }
   });
 
-  it("never uses the banned lines or the old Price CB line", () => {
+  it("sells the product point and the brand point in the Page voice", () => {
+    for (const caption of productCaptions(sampleMangoSkirt)) {
+      expect(caption).toContain("elegant ရော cute ရော");
+      expect(caption).toContain("အတန်ဆုံးဘဲနော်");
+      expect(caption).toContain("M a N G o");
+      expect(caption).toContain("U Can Order Now");
+      expect(caption).toContain("လေး");
+    }
+    expect(compose(sampleMangoSkirt).shelf).toContain("Part 2");
+  });
+
+  it("never uses the rude or generated lines", () => {
     const set = compose(sampleMangoSkirt);
     const all = [set.shelf, set.ask, set.proof, set.pinned].join("\n");
     expect(findBanned(all)).toEqual([]);
     expect(all).not.toContain("Price — CB");
     expect(all).not.toContain("Price - CB");
-    expect(all).not.toContain("Part 2");
-    expect(all).not.toContain("M a N G o");
   });
 
-  it("keeps the preorder facts and three to five hashtags", () => {
+  it("keeps the preorder facts and the Page hashtags", () => {
     const set = compose(sampleMangoSkirt);
     for (const caption of [set.shelf, set.ask, set.proof]) {
-      expect(caption).toContain("50% prepaid");
+      expect(caption).toContain("half Prepaid (50%)");
       expect(caption).toContain("3 to 4 weeks");
       expect(caption).toContain("Receipt");
       const tags = caption.split("\n").at(-1)?.split(/\s+/) ?? [];
       expect(tags.length).toBeGreaterThanOrEqual(3);
-      expect(tags.length).toBeLessThanOrEqual(5);
+      expect(tags.length).toBeLessThanOrEqual(6);
       expect(tags).toContain("#fortellaluxe");
       expect(tags).toContain("#BkkDirect");
+      expect(tags).toContain("#japandirect");
     }
   });
 
@@ -53,15 +63,15 @@ describe("Fortella captions", () => {
   it("talks about the last round only on a restock", () => {
     expect(compose(sampleMangoSkirt, 0).proof).toContain("မြန်");
     const fresh = compose({ ...sampleMangoSkirt, drop: "new" }, 0);
-    expect(fresh.proof).not.toContain("ကုန်တာ မြန်");
+    expect(fresh.proof).not.toContain("ကုန်တာမြန်");
     expect(fresh.proof.toLowerCase()).toContain("receipt");
   });
 
-  it("uses the Japan hashtag when the source is Japan", () => {
+  it("names Japan when the source is Japan", () => {
     const set = compose({ ...sampleMangoSkirt, source: "japan" });
     expect(set.shelf).toContain("#japandirect");
-    expect(set.shelf).not.toContain("#BkkDirect");
     expect(set.shelf).toContain("Japan official brand");
+    expect(set.shelf).toContain("🇯🇵");
   });
 
   it("writes a pinned how-to-order post with the long facts", () => {

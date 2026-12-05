@@ -13,11 +13,14 @@ const EMPTY: ProductInput = {
   item: "",
   audience: "",
   detail: "",
+  productPoints: "",
+  brandPoints: "",
   saleLabel: "",
   priceLow: "",
   priceHigh: "",
   endDate: "",
   sizesLeft: "",
+  part: "",
   source: "bangkok",
   drop: "restock",
 };
@@ -58,8 +61,9 @@ export default function App() {
         <p className="eyebrow">Fortella Luxe</p>
         <h1>Caption studio</h1>
         <p className="lede">
-          Price, the end date, and one question sit in the first lines. Copy a
-          caption onto the Page. Nothing here is posted for you.
+          Same warm Page voice, plus a product point and a brand point so the
+          sale has a reason. Copy a caption onto the Page. Nothing here is posted
+          for you.
         </p>
       </header>
 
@@ -94,16 +98,36 @@ export default function App() {
             onChange={(value) => update("audience", value)}
           />
           <Field
+            label="Product points"
+            value={form.productPoints}
+            onChange={(value) => update("productPoints", value)}
+            hint="Why this piece: design, fabric, length, who it flatters."
+          />
+          <Field
+            label="Brand points"
+            value={form.brandPoints}
+            onChange={(value) => update("brandPoints", value)}
+            hint="Why this brand is worth it at today’s rate."
+          />
+          <Field
             label="One detail"
             value={form.detail}
             onChange={(value) => update("detail", value)}
-            hint="Length, fabric, or elegant vs cute. One thing."
+            hint="Used when the product point is empty."
           />
-          <Field
-            label="Sale"
-            value={form.saleLabel}
-            onChange={(value) => update("saleLabel", value)}
-          />
+          <div className="pair">
+            <Field
+              label="Sale"
+              value={form.saleLabel}
+              onChange={(value) => update("saleLabel", value)}
+            />
+            <Field
+              label="Part"
+              value={form.part}
+              onChange={(value) => update("part", value)}
+              hint="Optional, like Part 2."
+            />
+          </div>
           <div className="pair">
             <Field
               label="MMK low"
@@ -251,7 +275,7 @@ function CaptionCard({
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <textarea readOnly value={text} data-caption={id} rows={Math.min(16, text.split("\n").length + 1)} />
+      <textarea readOnly value={text} data-caption={id} rows={Math.min(22, text.split("\n").length + 1)} />
     </article>
   );
 }
